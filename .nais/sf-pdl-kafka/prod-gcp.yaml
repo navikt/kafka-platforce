@@ -12,6 +12,8 @@ spec:
   env:
     - name: KAFKA_TOPIC
       value: pdl.pdl-persondokument-v1
+    - name: AUTO_OFFSET_RESET_CONFIG
+      value: 'none'
     - name: WHITELIST_FILE
       value: '/whitelist/prod.json'
     - name: USE_DB_OFFSET_FALLBACK

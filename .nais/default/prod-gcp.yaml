@@ -41,6 +41,8 @@ spec:
   env:
     - name: KAFKA_TOPIC
       value: 'topic not specified'
+    - name: AUTO_OFFSET_RESET_CONFIG
+      value: 'earliest'
     - name: CONTEXT
       value: "PROD"
     - name: MS_BETWEEN_WORK

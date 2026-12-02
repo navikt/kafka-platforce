@@ -1,5 +1,6 @@
 package no.nav.sf.pdl.kafka.kafka
 
+import no.nav.sf.pdl.kafka.config_AUTO_OFFSET_RESET_CONFIG
 import no.nav.sf.pdl.kafka.config_FLAG_ALT_ID
 import no.nav.sf.pdl.kafka.config_KAFKA_CLIENT_ID
 import no.nav.sf.pdl.kafka.env
@@ -23,7 +24,7 @@ private val propertiesBase get() =
                 ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG to env(env_KAFKA_BROKERS),
                 ConsumerConfig.GROUP_ID_CONFIG to clientId,
                 ConsumerConfig.CLIENT_ID_CONFIG to clientId,
-                ConsumerConfig.AUTO_OFFSET_RESET_CONFIG to "earliest",
+                ConsumerConfig.AUTO_OFFSET_RESET_CONFIG to env(config_AUTO_OFFSET_RESET_CONFIG),
                 ConsumerConfig.MAX_POLL_RECORDS_CONFIG to 200,
                 ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG to "false",
                 CommonClientConfigs.SECURITY_PROTOCOL_CONFIG to "SSL",
