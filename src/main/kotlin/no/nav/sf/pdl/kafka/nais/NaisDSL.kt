@@ -4,7 +4,6 @@ import mu.KotlinLogging
 import no.nav.sf.pdl.kafka.application
 import no.nav.sf.pdl.kafka.env
 import no.nav.sf.pdl.kafka.gui.Gui
-import no.nav.sf.pdl.kafka.investigate.Investigate
 import no.nav.sf.pdl.kafka.metrics.Prometheus
 import no.nav.sf.pdl.kafka.salesforce.DefaultAccessTokenHandler
 import no.nav.sf.pdl.kafka.salesforce.NewAccessTokenHandler
@@ -40,9 +39,8 @@ fun naisAPI(): HttpHandler =
             }
         },
         "/internal/gui" bind Method.GET to Gui.guiHandler,
-        "/internal/investigate" bind Method.GET to Investigate.investigateHandler,
-        "/internal/clearDb" bind Method.GET to clearDbHandler,
-        "/internal/initDb" bind Method.GET to initDbHandler,
+        "/internal/clearDb" bind Method.GET to clearDbHandler, // TODO offset backup not in use
+        "/internal/initDb" bind Method.GET to initDbHandler, // TODO offset backup not in use
         "/internal/testAccess/old" bind Method.GET to testAccessHandlerOld,
         "/internal/testAccess/new" bind Method.GET to testAccessHandlerNew,
         "/internal/testAccess/validation" bind Method.GET to testAccessHandlerValidation,
