@@ -72,6 +72,6 @@ jobs:
       DEPLOY_CLUSTER: ${{ matrix.target.cluster }}
       FLAG_SEEK: false
       SEEK_OFFSET: '0'
-      NUMBER_OF_SAMPLES: '3'
+      NUMBER_OF_SAMPLES: '0'
       FLAG_NO_POST: false
       FLAG_ALT_ID: false

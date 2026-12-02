@@ -64,7 +64,6 @@ fun Response.isSuccess(): Boolean =
                 } else if (parsedResult.all { it.success }) {
                     true
                 } else {
-                    File("/tmp/failedResponseFromSalesforcePost").writeText(this.toMessage())
                     log.error { "Posting of at least one record failed" }
                     false
                 }
@@ -75,7 +74,6 @@ fun Response.isSuccess(): Boolean =
         }
 
         else -> {
-            File("/tmp/sf-response-not-ok").writeText(this.toMessage())
             log.error { "Post request to Salesforce failed - ${status.description}(${status.code})" }
             false
         }

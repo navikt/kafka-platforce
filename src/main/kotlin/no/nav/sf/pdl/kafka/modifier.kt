@@ -24,7 +24,6 @@ fun reduceByWhitelistAndRemoveHistoricalItems(
     whitelist: String = whitelistText,
 ): String? {
     if (record.value() == null) {
-        File("/tmp/tombstones").appendText("${record.key()} at $currentTimeTag\n")
         return null // Tombstone - no reduction to be made
     }
     try {
@@ -47,8 +46,7 @@ fun reduceByWhitelistAndRemoveHistoricalItems(
 
         return removeHistoricalItems(messageObject.toString())
     } catch (e: Exception) {
-        File("/tmp/reducebywhitelistfail").appendText("$record\n\n")
-        throw RuntimeException("Unable to parse event and filter to reduce by whitelist")
+        throw RuntimeException("Unable to parse event and filter to reduce by whitelist", e)
     }
 }
 

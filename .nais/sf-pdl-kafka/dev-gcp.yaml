@@ -1,11 +1,4 @@
 spec:
-  gcp:
-    sqlInstances:
-      - type: POSTGRES_17
-        cascadingDelete: true
-        tier: db-f1-micro
-        databases:
-          - name: sf-pdl-kafka-dev # Follow name convention <app-name>-<context>
   ingresses:
     - "https://sf-pdl-kafka.intern.dev.nav.no"
   envFrom:

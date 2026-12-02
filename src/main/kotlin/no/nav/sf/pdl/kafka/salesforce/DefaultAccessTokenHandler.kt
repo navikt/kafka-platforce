@@ -103,9 +103,6 @@ class DefaultAccessTokenHandler(
                     return lastTokenPair
                 }
             } catch (e: Exception) {
-                File(
-                    "/tmp/accessTokenFailStack",
-                ).writeText(accessTokenRequest.toMessage() + "\n\n" + response.toMessage() + "\n\n" + e.stackTraceToString())
                 log.error("Attempt to fetch access token $retry of 3 failed by ${e.message}")
                 runBlocking { delay(retry * 1000L) }
             }
